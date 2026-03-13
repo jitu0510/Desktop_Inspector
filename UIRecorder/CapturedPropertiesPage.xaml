@@ -1,0 +1,87 @@
+﻿<Page x:Class="WinAppDriverUiRecorder.CapturedPropertiesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:WinAppDriverUiRecorder"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="CapturedPropertiesPage">
+
+    <Grid>
+        <Grid Name="gridXPath" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="2" />
+                <RowDefinition Height="{Binding TabCodeHeight}" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <!-- DataGrid to display captured elements -->
+            <DataGrid Name="dataGridCapturedElements" 
+                      AutoGenerateColumns="False" 
+                      Grid.Row="0" 
+                      HorizontalAlignment="Stretch" 
+                      VerticalAlignment="Stretch">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn Header="Name">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Name, Mode=OneWay}" IsReadOnly="true" 
+                                         Background="Transparent" 
+                                         BorderThickness="0" 
+                                         Focusable="False" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="XPaths">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding XPaths, Mode=OneWay}" IsReadOnly="true" 
+                                         Background="Transparent" 
+                                         BorderThickness="0" 
+                                         Focusable="False" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Properties">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <TextBox Text="{Binding Properties, Mode=OneWay}" IsReadOnly="true" 
+                                         Background="Transparent" 
+                                         BorderThickness="0"  
+                                         Focusable="False" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTemplateColumn Header="Actions">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Validate" 
+                                        Click="ValidateButton_Click" 
+                                        CommandParameter="{Binding Name}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <!-- Form for input (TextBox + ComboBox + Submit Button) -->
+            <StackPanel Orientation="Horizontal" Grid.Row="2" Margin="5,30,5,0" VerticalAlignment="Top">
+                <!-- TextBox input -->
+                <TextBox x:Name="InputTextBox" Width="200" Margin="0,0,10,0"
+             VerticalAlignment="Center" />
+
+                <!-- Dropdown -->
+                <ComboBox x:Name="OptionsComboBox" Width="150" Margin="0,0,10,0" VerticalAlignment="Center" />
+
+
+                <!-- Submit button -->
+                <Button Content="Add XPath" Width="100" Click="SubmitButton_Click" VerticalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

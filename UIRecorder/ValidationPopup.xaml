@@ -1,0 +1,13 @@
+﻿<Window x:Class="WinAppDriverUiRecorder.ValidationPopup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Validating" Height="150" Width="300" WindowStartupLocation="CenterScreen" 
+        WindowStyle="ToolWindow" ShowInTaskbar="False" ResizeMode="NoResize">
+    <Grid>
+        <TextBlock Text="Validating..." 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center" 
+                   FontSize="26" 
+                   FontWeight="Bold" />
+    </Grid>
+</Window>
